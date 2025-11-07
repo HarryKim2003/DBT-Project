@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: news_raw
+    database: sunlit-gamma-477322-m5
+
+    schema: news_raw
+    tables:
+      - name: articles

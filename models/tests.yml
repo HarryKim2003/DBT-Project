@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: stg_articles
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [dedup_key]
+      - not_null:
+          column_name: dedup_key
+
+  - name: article_summaries
+    columns:
+      - name: dedup_key
+        tests:
+          - unique
+          - not_null
+      - name: summary_confidence
+        tests:
+          - accepted_values:
+              values: ["high", "low", "unknown"]

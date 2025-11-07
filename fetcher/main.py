@@ -7,6 +7,8 @@
 # ... although the legal aspects of web crawling are gonna be a nightmare
 # Maybe try www.finlight.me ?
 
+#python -m dbt.cli.main deps when running dbt
+
 # Using NewsAPI, Free version to find URLS and metadata of articles
 # However, since a ton of them are blocked by paywalls, we use Trafilatura to extract the full text. (If possible)
 # 1000 Requests per hour (I think?) It could be 100 per day. 
@@ -19,7 +21,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv() 
-API_KEY = os.environ["NEWSAPI_KEY"] #Make sure to have it in an .env file or something.
+API_KEY = os.environ["NEWSAPI_KEY"] #Make sure to have it in an .env file (git ignored for obcvious reasons) 
 print(API_KEY)
 
 TOPICS = ["Technology", "Finance"] #Change as go
@@ -27,7 +29,7 @@ seen = set() #url cache kinda
 
 def extract_fulltext(url: str) -> str | None:
     try: 
-        downloaded = trafilatura.fetch_url(url, no_ssl = True, timeout = 30) #timeout=10
+        downloaded = trafilatura.fetch_url(url, no_ssl = True) #timeout=10
         #TODO: Might want to put a timeout... it takes a ridiculously long time sometimes. 
 
         if not downloaded:
@@ -49,7 +51,7 @@ def fetchArticles():
             q=topic,
             language="en",
             sort_by="publishedAt",
-            page_size=10 #Increase for more results per topic 
+            page_size=20 #Increase for more results per topic 
         )
 
         for a in res.get("articles", []): #add more if needed? TODO: Cache the URLs? 
